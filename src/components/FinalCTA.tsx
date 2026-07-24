@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowRight, Users } from 'lucide-react';
 import { GlowOrbs, fadeUp, stagger, GlowButton } from './ui';
 
 export default function FinalCTA() {
@@ -22,18 +22,23 @@ export default function FinalCTA() {
           variants={fadeUp}
           className="text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl"
         >
-          Ready to build your <span className="text-gradient-brand">financial future?</span>
+          Your Financial Future<br />
+          <span className="text-gradient-brand">Deserves Better Decisions.</span>
         </motion.h2>
 
         <motion.p variants={fadeUp} className="mx-auto mt-6 max-w-xl text-base text-white/55 sm:text-lg">
-          Join thousands building their Financial Twin today. Free to start. Smarter decisions from
-          day one.
+          Start building your Financial Twin today and experience AI combined with trusted financial expertise.
         </motion.p>
 
         <motion.div variants={fadeUp} className="mt-9 flex flex-wrap justify-center gap-3">
           <GlowButton to="/create-twin" className="px-7 py-3.5 text-base">
-            Create My Twin
+            <Sparkles className="h-4 w-4" />
+            Create My Financial Twin
             <ArrowRight className="h-4 w-4" />
+          </GlowButton>
+          <GlowButton to="/experts" variant="ghost" className="px-7 py-3.5 text-base">
+            <Users className="h-4 w-4" />
+            Explore Experts
           </GlowButton>
         </motion.div>
       </motion.div>

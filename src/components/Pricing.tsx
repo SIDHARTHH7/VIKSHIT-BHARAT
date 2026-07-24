@@ -1,50 +1,56 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Check, Sparkles } from 'lucide-react';
+import { Check, Sparkles, Crown } from 'lucide-react';
 import { Section, Eyebrow, SectionTitle, fadeUp, stagger, GlowButton } from './ui';
 
 const PLANS = [
   {
-    name: 'FREE',
+    key: 'starter',
+    name: 'Starter',
     price: '₹0',
     period: '',
-    features: ['Basic AI', 'Goal Tracking', 'Financial Health Score'],
-    cta: 'Get Started',
+    features: [
+      'Financial Health Score',
+      'Basic AI Guidance',
+      'Goal Tracking',
+      'Learning Resources',
+    ],
+    cta: 'Get Started Free',
     popular: false,
+    badge: null,
   },
   {
-    name: 'PRO',
+    key: 'explorer',
+    name: 'Explorer',
     price: '₹499',
     period: '/month',
     features: [
       'Unlimited AI Financial Twin',
       'Future Simulator',
-      'Money Leak Detector',
+      'Money Leak Detection',
+      'Goal Planning',
       'Life Decision Simulator',
-      'Investment DNA',
       'Priority AI',
     ],
-    cta: 'Start Pro',
+    cta: 'Start Explorer',
     popular: true,
+    badge: 'Most Popular',
   },
   {
-    name: 'ELITE',
+    key: 'navigator',
+    name: 'Navigator',
     price: '₹999',
     period: '/month',
     features: [
-      'Everything in Pro',
+      'Everything in Explorer',
       'Unlimited Expert Sessions',
-      'Investment Experts',
-      'Tax Experts',
-      'Insurance Experts',
-      'Loan Experts',
-      'Retirement Experts',
-      'Study Abroad Experts',
-      'Business Finance Experts',
-      'Priority Support',
+      'Priority Financial Planning',
+      'Personalized Roadmaps',
+      'Dedicated Support',
     ],
-    cta: 'Go Elite',
+    cta: 'Go Navigator',
     popular: false,
+    badge: 'Premium',
   },
 ];
 
@@ -58,7 +64,7 @@ export default function Pricing() {
         <div className="mt-14 grid items-start gap-5 lg:grid-cols-3">
           {PLANS.map((plan, i) => (
             <motion.div
-              key={plan.name}
+              key={plan.key}
               custom={i}
               variants={fadeUp}
               className={`relative flex flex-col overflow-hidden rounded-24 p-6 ${
@@ -68,12 +74,14 @@ export default function Pricing() {
               }`}
             >
               {plan.popular && (
-                <>
-                  <div className="absolute -inset-px -z-10 rounded-24 bg-gradient-to-b from-brand-500/30 to-glow-purple/20 blur-md" />
-                  <div className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-brand-500 to-glow-purple px-3 py-1 text-[11px] font-semibold text-white">
-                    <Sparkles className="h-3 w-3" /> Most Popular
-                  </div>
-                </>
+                <div className="absolute -inset-px -z-10 rounded-24 bg-gradient-to-b from-brand-500/30 to-glow-purple/20 blur-md" />
+              )}
+
+              {plan.badge && (
+                <div className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-brand-500 to-glow-purple px-3 py-1 text-[11px] font-semibold text-white">
+                  {plan.key === 'navigator' ? <Crown className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />}
+                  {plan.badge}
+                </div>
               )}
 
               <div className="text-sm font-semibold uppercase tracking-wider text-white/60">{plan.name}</div>
